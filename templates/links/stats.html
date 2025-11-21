@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TinyLink Stats</title>
+
+    <style>
+        @import "https://cdn.jsdelivr.net/npm/@tailwindcss/ui@latest/dist/tailwind-ui.min.css";
+    </style>
+</head>
+
+<body class="bg-gray-100 p-6">
+
+    <div class="max-w-xl mx-auto bg-white rounded-xl shadow-lg p-6">
+
+        <h1 class="text-3xl font-bold mb-4">📊 Link Stats</h1>
+
+        <div class="space-y-3">
+
+            <div class="p-4 bg-gray-50 border rounded">
+                <strong>Short Code:</strong>
+                <span class="text-blue-600 text-lg">{{ link.code }}</span>
+            </div>
+
+            <div class="p-4 bg-gray-50 border rounded">
+                <strong>Original URL:</strong><br>
+                <a href="{{ link.url }}" class="text-blue-600 break-all" target="_blank">
+                    {{ link.url }}
+                </a>
+            </div>
+
+            <div class="p-4 bg-gray-50 border rounded">
+                <strong>Total Clicks:</strong>
+                <span class="text-indigo-700 font-semibold">{{ link.clicks }}</span>
+            </div>
+
+            <div class="p-4 bg-gray-50 border rounded">
+                <strong>Last Clicked:</strong>
+                <span>
+                    {% if link.last_clicked %}
+                        {{ link.last_clicked }}
+                    {% else %}
+                        Never clicked yet
+                    {% endif %}
+                </span>
+            </div>
+
+        </div>
+
+        <div class="mt-6 flex gap-3">
+            <button onclick="copyCode()"
+                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                Copy Short URL
+            </button>
+
+            <a href="/{{ link.code }}"
+                class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                Open
+            </a>
+        </div>
+
+        <p id="msg" class="mt-3 text-green-600 font-semibold"></p>
+    </div>
+
+    <script>
+        function copyCode() {
+            const url = window.location.origin + "/{{ link.code }}";
+            navigator.clipboard.writeText(url);
+            document.getElementById("msg").innerText = "Copied!";
+        }
+    </script>
+
+</body>
+</html>
